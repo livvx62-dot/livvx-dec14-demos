@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>FOCUS FRAME ｜ 画像の切り抜き実験</title>
+<style>
+:root {
+  --night: #181619;
+  --panel: #211e23;
+  --line: #514850;
+  --paper: #f7eff0;
+  --faded: #c5b5be;
+  --pink: #ffb6d3;
+  --lemon: #eff3a7;
+  --gutter: clamp(18px, 5vw, 82px);
+  font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  color: var(--paper);
+  background: var(--night);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+img { display: block; width: 100%; }
+a { color: inherit; }
+a:focus-visible, input:focus-visible + label { outline: 3px solid var(--lemon); outline-offset: 4px; }
+.shell { max-width: 1600px; margin: auto; padding-inline: var(--gutter); }
+header { border-bottom: 1px solid var(--line); }
+.masthead { min-height: 66px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.wordmark { display: inline-flex; gap: 11px; align-items: center; font-weight: 800; text-decoration: none; letter-spacing: .14em; }
+.mark { width: 20px; aspect-ratio: 1; background: linear-gradient(var(--pink),var(--pink)) center / 2px 100% no-repeat, linear-gradient(var(--pink),var(--pink)) center / 100% 2px no-repeat; transform: rotate(45deg); }
+.masthead small { color: var(--faded); font-size: .71rem; letter-spacing: .13em; }
+.intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(230px, .62fr); align-items: end; gap: 24px 42px; padding-block: clamp(30px, 7vw, 99px) clamp(22px, 3.6vw, 50px); }
+h1 { margin: 0; font-weight: 700; font-size: clamp(2.3rem, 5.8vw, 6.25rem); line-height: 1.08; letter-spacing: -.08em; text-wrap: balance; word-break: auto-phrase; overflow-wrap: anywhere; }
+.intro p { margin: 0 0 3px; font-size: clamp(.85rem, 1.15vw, 1.1rem); line-height: 1.85; color: var(--faded); }
+.control { display: grid; grid-template-columns: minmax(160px,.6fr) minmax(0,1fr); gap: 24px 42px; align-items: start; border-top: 1px solid var(--line); padding-block: 21px; }
+h2 { margin: 0 0 6px; font-size: 1.15rem; line-height: 1.4; }
+.control p { color: var(--faded); margin: 3px 0; font-size: .8rem; line-height: 1.7; }
+fieldset { display: flex; flex-wrap: wrap; gap: 6px; min-inline-size: 0; border: 0; padding: 0; margin: 0; }
+legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+label { flex: 1 0 95px; text-align: center; cursor: pointer; border: 1px solid var(--line); font-weight: 650; font-size: .89rem; border-radius: 4px; padding: 12px 5px; transition: color .18s ease, background .18s ease; }
+label:hover { border-color: var(--pink); }
+input:checked + label { color: #231821; background: var(--pink); border-color: var(--pink); }
+.control output { display: block; min-height: 2.5em; margin-top: 9px; color: var(--faded); font-size: .82rem; line-height: 1.6; }
+.frames { display: grid; grid-template-columns: minmax(0, 24fr) minmax(0, 9.375fr); gap: clamp(8px, 1.3vw, 18px); }
+figure { margin: 0; min-width: 0; }
+figcaption { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 8px; min-height: 39px; padding: 10px 12px; background: var(--panel); color: var(--faded); border: 1px solid var(--line); font-size: .7rem; letter-spacing: .045em; }
+figcaption b { color: var(--paper); font-size: .8rem; letter-spacing: .14em; }
+.window { position: relative; background: #423b40; overflow: hidden; }
+.wide { aspect-ratio: 24 / 11; }
+.narrow { aspect-ratio: 75 / 88; }
+.window img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50%) center; transition: object-position 420ms cubic-bezier(.2,.7,.2,1); }
+.source { margin-block: clamp(32px, 6vw, 100px); display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.64fr); gap: 18px 38px; align-items: center; padding: 16px; background: var(--panel); border: 1px solid var(--line); }
+.reference { position: relative; overflow: hidden; }
+.source p { color: var(--faded); line-height: 1.8; margin: 8px 0 0; font-size: .83rem; }
+.source img { aspect-ratio: 3 / 2; object-fit: contain; background: #171519; }
+.source .guide { display: none; position: absolute; pointer-events: none; border: 2px solid var(--lemon); box-shadow: 0 0 0 200vmax #17141955; top: 0; bottom: 0; width: 56.8%; left: 21.6%; transition: left 420ms cubic-bezier(.2,.7,.2,1); }
+html[data-live] .guide { display: block; }
+.source strong { display: block; margin-bottom: 7px; color: var(--lemon); font-size: .72rem; letter-spacing: .14em; }
+footer { border-top: 1px solid var(--line); padding-block: 24px; font-size: .78rem; color: var(--faded); line-height: 1.65; }
+@media(max-width: 700px) {
+  .intro { grid-template-columns: 1fr; gap: 13px; }
+  .intro p { max-width: 50ch; }
+  .control { grid-template-columns: 1fr; gap: 15px; }
+  .masthead { min-height: 56px; }
+  .frames { grid-template-columns: minmax(0, 1fr) minmax(0, .57fr); align-items: start; }
+  figcaption { min-height: 55px; padding: 8px; }
+  .source { grid-template-columns: 1fr; margin-block: 25px; }
+}
+@media(prefers-reduced-motion: reduce) { *,*::before,*::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<header><div class="shell masthead">
+  <a class="wordmark" href="#main"><span aria-hidden="true" class="mark"></span>FOCUS FRAME</a>
+  <small>表現実験</small>
+</div></header>
+<main id="main" class="shell">
+  <section class="intro" aria-labelledby="headline">
+    <h1 id="headline">同じ写真でも、枠と焦点で見え方が変わる</h1><p>1枚の写真をPCとスマホの枠に収め、焦点を左・中央・右に動かして見比べる実験です。</p>
+  </section>
+  <section aria-labelledby="comparison">
+    <div class="control">
+      <div><h2 id="comparison">3つの焦点</h2><p>表示枠と焦点は、キーボードでも切り替えられます。</p></div>
+      <div>
+        <fieldset id="focus-options">
+          <legend>画像の焦点位置</legend>
+          <input name="focus" id="focus-start" type="radio" value="0"><label for="focus-start">左に寄せる</label>
+          <input name="focus" id="focus-center" type="radio" value="50" checked><label for="focus-center">中央に置く</label>
+          <input name="focus" id="focus-end" type="radio" value="100"><label for="focus-end">右に寄せる</label>
+        </fieldset>
+        <output id="focus-description" for="focus-start focus-center focus-end">中央を基準に切り抜きます。PCとスマホで、端の残り方の違いを比べられます。</output>
+        <noscript><p>現在は中央の静止表示です。</p></noscript>
+      </div>
+    </div>
+    <div class="frames">
+      <figure><figcaption><b>PC</b><span>960 × 440</span></figcaption><div class="window wide"><img src="crop.jpg" alt="左に赤いひさし、中央に黄色い自転車、右に木と青い郵便箱がある街角" width="764" height="508" fetchpriority="high"></div></figure>
+      <figure><figcaption><b>スマホ</b><span>375 × 440</span></figcaption><div class="window narrow"><img src="crop.jpg" alt="同じ街角を縦長の幅で切り抜いた写真" width="764" height="508"></div></figure>
+    </div>
+    <figure class="source">
+      <div class="reference"><img src="crop.jpg" alt="切り抜き前の写真全体" width="764" height="508"><span class="guide" aria-hidden="true"></span></div>
+      <div><strong>元の写真</strong><h2>スマホ枠に残る範囲</h2><p>黄色の枠が現在の切り抜き位置です。比較画面はそれぞれの縦横比を保って縮小しています。</p></div>
+    </figure>
+  </section>
+</main>
+<footer><div class="shell">FOCUS FRAMEはLIVVXの自主制作による表現実験です。見え方の違いを並べたもので、写真の良し悪しを測るものではありません。</div></footer>
+<script>
+const options = document.querySelector("#focus-options");
+const output = document.querySelector("#focus-description");
+const descriptions = ["写真の左側を残して切り抜きます。スマホの縦長の枠では、右側が見えにくくなります。", "中央を基準に切り抜きます。PCとスマホで、端の残り方の違いを比べられます。", "写真の右側を残して切り抜きます。同じ枠でも、残る部分が左とは逆になります。"];
+const guide = document.querySelector(".guide");
+const sourceImage = document.querySelector(".reference img");
+
+function updateCrop() {
+  const focus = Number(options.querySelector(":checked").value);
+  document.documentElement.style.setProperty("--focus", focus + "%");
+  output.value = descriptions[focus / 50];
+  const sourceRatio = sourceImage.naturalWidth / sourceImage.naturalHeight;
+  if (sourceRatio) {
+    const width = Math.min(100, (375 / 440) / sourceRatio * 100);
+    guide.style.width = width + "%";
+    guide.style.left = (100 - width) * focus / 100 + "%";
+  }
+}
+document.documentElement.dataset.live = "";
+options.addEventListener("change", updateCrop);
+sourceImage.addEventListener("load", updateCrop);
+updateCrop();
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja" class="js-disabled"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="小会議、研修、配信。3つの用途ごとに、席数と設備を同じ場所で比べられます。"><meta name="color-scheme" content="light">
+<title>MADO ROOM</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;font-family:Arial,'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;-webkit-font-smoothing:antialiased}
+button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}
+button{font:inherit}button,a,summary{touch-action:manipulation}
+img{display:block;width:100%;height:100%;object-fit:cover}svg{display:block;max-width:100%}
+p,h1,h2,h3,figure{margin:0}p{line-height:1.95}h1,h2,h3{text-wrap:balance;word-break:auto-phrase;font-weight:500}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:6px}
+.wrap{width:min(1280px,calc(100% - 112px));margin-inline:auto}
+.skip{position:fixed;z-index:20;top:12px;left:12px;transform:translateY(-160%);padding:14px 24px;background:#fff;color:#121919}
+.skip:focus{transform:none}.brand{font-weight:600;letter-spacing:-.045em}.footer-note{font-size:14px;line-height:1.85;max-width:620px}
+@media(max-width:760px){.wrap{width:calc(100% - 40px)}html{scroll-padding-top:76px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+    :root{--ink:#243d4a;--white:#fcfcf9;--blue:#c3d9e4;--line:#b8c8cf;--accent:#aa482f}
+    body{background:var(--white);color:var(--ink)}
+    .masthead{height:106px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-family:Georgia,'Times New Roman',serif;font-size:34px;font-weight:400;letter-spacing:-.06em}
+    .nav-link{display:inline-flex;padding:12px 20px;min-height:46px;align-items:center;font-size:14px;border:1px solid var(--ink);transition:background .2s,color .2s}
+    .nav-link:hover{background:var(--ink);color:white}
+    .hero{padding-top:46px}.hero-heading{display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:90px;padding-bottom:48px}
+    h1{font-family:'Hiragino Mincho ProN','Yu Mincho',serif;font-size:clamp(39px,4.15vw,64px);line-height:1.5;letter-spacing:-.065em;max-width:12em}
+    .hero-intro{padding-bottom:7px}.hero-intro p{font-size:16px;max-width:27em}.cta{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;min-height:54px;padding:16px 30px;font-size:15px;margin-top:26px;transition:background .2s}
+    .cta:hover{background:var(--accent)}
+    .hero-photo{height:580px;overflow:hidden;position:relative;background:#d7dedf}
+    .hero-photo img{object-position:50% 56%}.photo-brand{position:absolute;bottom:26px;left:32px;background:var(--white);padding:14px 22px;font-family:Georgia,serif;font-size:26px;letter-spacing:-.06em;color:var(--ink)}
+    .rooms{padding-top:102px;padding-bottom:104px}.room-heading{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-bottom:42px}
+    h2{font-family:'Hiragino Mincho ProN','Yu Mincho',serif;font-size:42px;line-height:1.6;letter-spacing:-.05em}.room-heading>p{font-size:16px;max-width:29em}
+    .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:35px}
+    .room-tab{padding:21px 34px;background:transparent;color:var(--ink);border:0;border-bottom:3px solid transparent;min-height:68px;font-size:18px;cursor:pointer;position:relative;margin-bottom:-1px;transition:background .2s,border-color .2s}
+    .room-tab[aria-selected=true]{border-color:var(--ink);background:#e8f0f3}.room-tab:hover{background:#edf3f5}
+    .room-panel{display:grid;grid-template-columns:1.4fr 1fr;min-height:460px;background:#edf2f3}.room-panel[hidden]{display:none}
+    .room-photo{min-width:0;aspect-ratio:1.42;background:var(--blue);overflow:hidden}.room-photo img{object-position:center}.plan{width:100%;height:100%;object-fit:cover}
+    .room-info{display:flex;flex-direction:column;justify-content:center;padding:52px 48px}.room-rule{height:3px;width:37px;background:var(--accent);margin-bottom:27px}
+    h3{font-size:30px;line-height:1.6;letter-spacing:-.03em}.room-info p{font-size:16px;margin-top:23px;max-width:25em}
+    .footer{background:var(--ink);color:var(--white);padding-block:51px 56px}.footer-content{display:flex;justify-content:space-between;align-items:flex-start;gap:70px}.footer .brand{font-size:38px}.footer-note{max-width:550px;color:#d9e3e8}
+    .js-disabled .tabs{display:none}.js-disabled .room-panel[hidden]{display:grid;margin-top:20px}
+    @media(max-width:1050px){.hero-heading{gap:40px}.hero-photo{height:500px}.room-info{padding:30px}.room-panel{min-height:390px}.room-tab{padding-inline:25px}h3{font-size:26px}}
+    @media(max-width:760px){.masthead{height:84px}.brand{font-size:27px}.nav-link{font-size:13px;padding:10px 15px}.hero{padding-top:32px}.hero-heading{display:block;padding-bottom:32px}h1{font-size:37px;max-width:11em;line-height:1.6}.hero-intro{padding:0;margin-top:25px}.hero-intro p{max-width:none}.cta{margin-top:23px}.hero-photo{height:400px;margin-inline:-20px}.hero-photo img{object-position:53% 50%}.photo-brand{font-size:22px;left:20px;bottom:20px;padding:12px 18px}.rooms{padding-block:58px 65px}.room-heading{display:block;margin-bottom:28px}h2{font-size:32px}.room-heading>p{margin-top:17px}.tabs{margin-bottom:24px;display:grid;grid-template-columns:repeat(3,1fr)}.room-tab{font-size:15px;line-height:1.65;padding:17px 6px;min-height:64px}.room-panel{display:block;min-height:0}.room-photo{aspect-ratio:1.3}.room-info{padding:28px 26px 34px}.room-rule{margin-bottom:17px}h3{font-size:27px}.room-info p{margin-top:16px;max-width:none}.footer{padding-block:35px 40px}.footer-content{display:block}.footer .brand{font-size:33px;margin-bottom:24px}.footer-note{font-size:13px}.js-disabled .room-panel[hidden]{display:block}}
+    @media(max-width:360px){h1{font-size:33px}.brand{font-size:24px}.nav-link{font-size:12px;padding-inline:10px}.hero-photo{height:350px}.room-tab{font-size:14px}}
+    </style></head>
+<body data-demo="true">
+    <a class="skip" href="#rooms">用途を比べる</a>
+    <header class="masthead wrap"><a class="brand" href="#top">MADO ROOM</a><nav><a class="nav-link" href="#rooms">用途を比べる</a></nav></header>
+    <main id="top"><section class="hero wrap" aria-labelledby="hero-title"><div class="hero-heading"><h1 id="hero-title">使い方に合わせて、部屋と設備を見比べる</h1><div class="hero-intro"><p>小会議、研修、配信。3つの用途ごとに、席数と設備を同じ場所で比べられます。</p><a class="cta" href="#rooms">用途を比べる</a></div></div>
+    <figure class="hero-photo"><img src="meeting.jpg" alt="小会議 6席" width="764" height="508" fetchpriority="high"><figcaption class="photo-brand">MADO ROOM</figcaption></figure></section>
+    <section class="rooms wrap" id="rooms" aria-labelledby="rooms-title"><div class="room-heading"><h2 id="rooms-title">3つの使い方</h2><p>写真と一緒に、席数と主な設備を並べています。</p></div>
+    <div class="tabs" role="tablist" aria-label="3つの使い方"><button class="room-tab" type="button" id="tab-0" role="tab" aria-selected="true" aria-controls="panel-0" tabindex="0">小会議 6席</button><button class="room-tab" type="button" id="tab-1" role="tab" aria-selected="false" aria-controls="panel-1" tabindex="-1">研修 12席</button><button class="room-tab" type="button" id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">配信 4席</button></div><section class="room-panel" id="panel-0" role="tabpanel" aria-labelledby="tab-0" tabindex="0" ><figure class="room-photo"><img src="meeting.jpg" alt="小会議 6席" width="764" height="508" loading="lazy"></figure><div class="room-info"><span class="room-rule" aria-hidden="true"></span><h3>小会議 6席</h3><p>少人数の打ち合わせ向け。テーブルを囲み、画面を共有しながら話せる配置です。</p></div></section><section class="room-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0" hidden><figure class="room-photo"><img src="training.jpg" alt="研修 12席" width="764" height="508" loading="lazy"></figure><div class="room-info"><span class="room-rule" aria-hidden="true"></span><h3>研修 12席</h3><p>前方に画面を置き、全員が同じ方向を向く並びです。資料を見ながら進める場面に。</p></div></section><section class="room-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden><figure class="room-photo"><svg class="plan" viewBox="0 0 820 540" aria-hidden="true" focusable="false">
+    <defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#cad3d7" stroke-width=".7"/></pattern><filter id="shadow" x="-30%" y="-40%" width="160%" height="190%"><feDropShadow dx="0" dy="13" stdDeviation="9" flood-color="#182d3a" flood-opacity=".12"/></filter></defs>
+    <rect width="820" height="540" fill="#e6edef"/><rect width="820" height="540" fill="url(#grid)"/>
+    <path d="M108 428V90H712V428H630M108 428H490" fill="none" stroke="#6c808e" stroke-width="7"/>
+    <path d="M490 428V322A106 106 0 0 1 596 428" fill="none" stroke="#7f929e" stroke-width="2"/>
+    <g fill="#fff" stroke="#728995" stroke-width="2"><rect x="220" y="168" width="350" height="139" rx="10" filter="url(#shadow)"/>
+    <rect x="262" y="111" width="67" height="43" rx="14"/><rect x="454" y="111" width="67" height="43" rx="14"/>
+    <rect x="262" y="322" width="67" height="43" rx="14"/><rect x="454" y="322" width="67" height="43" rx="14"/></g>
+    <g stroke="#244552" stroke-width="3" fill="none"><rect x="601" y="197" width="44" height="31" rx="4" fill="#244552"/><path d="m645 205 17-9v32l-17-9M623 228v90m0-59-23 64m23-64 23 64"/>
+    <rect x="377" y="203" width="12" height="31" rx="6" fill="#b94c35" stroke="none"/><path d="M372 218v6a11 11 0 0 0 22 0v-6m-11 17v13m-8 0h16"/>
+    <rect x="254" y="212" width="68" height="43" rx="3"/><path d="m248 260 10-5h60l10 5Z" fill="#244552"/>
+    </g></svg></figure><div class="room-info"><span class="room-rule" aria-hidden="true"></span><h3>配信 4席</h3><p>カメラとマイクを使う想定の小さな配置です。話す人と操作する人を分けられます。</p></div></section></section></main>
+    <footer class="footer"><div class="wrap footer-content"><p class="brand">MADO ROOM</p><p class="footer-note">MADO ROOMは架空の貸会議室です。LIVVXによる自主制作サイトで、見学の案内は操作のデモです。実際の予約や見学の受付はできません。</p></div></footer><script>
+    document.documentElement.classList.remove('js-disabled');
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function activate(tab, focus = false) {
+      tabs.forEach(t => { const active = t === tab; t.setAttribute('aria-selected', String(active)); t.tabIndex = active ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !active; });
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(tab));
+      tab.addEventListener('keydown', ev => {
+        let next;
+        if (ev.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        if (ev.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        if (ev.key === 'Home') next = 0;
+        if (ev.key === 'End') next = tabs.length - 1;
+        if (next !== undefined) { ev.preventDefault(); activate(tabs[next], true); }
+      });
+    });
+    </script></body></html>

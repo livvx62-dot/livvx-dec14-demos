@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="持ち込む前に、気になる症状を3つの入口から整理できます。写真を見ながら、自転車の状態を確かめてください。"><meta name="color-scheme" content="light">
+<title>継ぎ目 Cycle Works</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;font-family:Arial,'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;-webkit-font-smoothing:antialiased}
+button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}
+button{font:inherit}button,a,summary{touch-action:manipulation}
+img{display:block;width:100%;height:100%;object-fit:cover}svg{display:block;max-width:100%}
+p,h1,h2,h3,figure{margin:0}p{line-height:1.95}h1,h2,h3{text-wrap:balance;word-break:auto-phrase;font-weight:500}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:6px}
+.wrap{width:min(1280px,calc(100% - 112px));margin-inline:auto}
+.skip{position:fixed;z-index:20;top:12px;left:12px;transform:translateY(-160%);padding:14px 24px;background:#fff;color:#121919}
+.skip:focus{transform:none}.brand{font-weight:600;letter-spacing:-.045em}.footer-note{font-size:14px;line-height:1.85;max-width:620px}
+@media(max-width:760px){.wrap{width:calc(100% - 40px)}html{scroll-padding-top:76px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+    :root{--ink:#202b26;--paper:#f1f1e9;--accent:#d6eb70;--line:#b9bfb4}
+    body{background:var(--paper);color:var(--ink)}
+    .masthead{height:108px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line)}
+    .brand{font-family:Georgia,'Yu Mincho',serif;font-size:27px;white-space:nowrap}
+    .nav-link{font-size:15px;border-bottom:1px solid currentColor;padding:12px 0;line-height:1.5}
+    .hero{padding-top:62px;display:grid;grid-template-columns:1fr 1.03fr;gap:48px;align-items:center;padding-bottom:74px}
+    .hero-copy{padding:22px 0 28px;position:relative;z-index:1}
+    h1{font-family:'Hiragino Mincho ProN','Yu Mincho',serif;font-size:clamp(36px,3.65vw,58px);line-height:1.55;letter-spacing:-.065em;max-width:11.5em}
+    .hero-copy>p{font-size:16px;max-width:29em;margin-top:32px}
+    .cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:16px 31px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:15px;margin-top:34px;transition:background .2s,color .2s}
+    .cta:hover{background:var(--accent);color:var(--ink)}
+    .hero-photo{position:relative;min-width:0;height:650px;overflow:hidden;background:#7d8578}
+    .hero-photo img{object-position:56% 50%}
+    .hero-photo:after{content:'';position:absolute;inset:18px;border:1px solid #ffffff55;pointer-events:none}
+    .image-note{display:flex;justify-content:space-between;align-items:center;gap:16px;position:absolute;bottom:18px;left:18px;right:18px;background:var(--accent);padding:20px 24px;font-family:Georgia,'Yu Mincho',serif;font-size:24px;letter-spacing:-.04em}
+    .image-note span:last-child{width:32px;height:32px;border:1px solid var(--ink);border-radius:50%;position:relative;flex-shrink:0}
+    .image-note span:last-child:after{content:'';width:8px;height:8px;border:1px solid var(--ink);border-radius:50%;position:absolute;left:10px;top:10px}
+    .services{background:var(--ink);color:var(--paper);padding:100px 0 104px}
+    .service-layout{display:grid;grid-template-columns:.83fr 1.17fr;gap:100px;align-items:start}
+    .section-intro{position:sticky;top:40px}
+    .section-intro:before{content:'';display:block;width:46px;height:4px;background:var(--accent);margin-bottom:29px}
+    h2{font-size:35px;line-height:1.65;letter-spacing:-.04em;max-width:10em}
+    .section-intro p{font-size:16px;margin-top:24px;color:#d4d9d1;max-width:24em}
+    .service{border-top:1px solid #718075}.service:last-child{border-bottom:1px solid #718075}
+    summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:30px;padding:30px 0;line-height:1.6;letter-spacing:-.035em}
+    summary::-webkit-details-marker{display:none}.toggle{width:34px;height:34px;border:1px solid #9da89c;border-radius:50%;position:relative;flex-shrink:0}
+    .toggle:before,.toggle:after{content:'';background:var(--accent);position:absolute;width:12px;height:1px;left:10px;top:15px}.toggle:after{transform:rotate(90deg)}
+    details[open] .toggle{background:var(--accent);border-color:var(--accent)}details[open] .toggle:before{background:var(--ink)}details[open] .toggle:after{display:none}
+    .service-text{padding:0 62px 32px 0;color:#d4d9d1;font-size:16px;max-width:34em}
+    .finish{display:flex;align-items:flex-start;justify-content:space-between;gap:70px;padding-block:60px 72px}
+    .finish .brand{font-size:28px}.footer-note{max-width:510px}
+    @media(min-width:1500px){.hero-photo{height:720px}}
+    @media(max-width:1050px){.hero{gap:28px;grid-template-columns:1fr 1fr}.hero-photo{height:580px}.service-layout{gap:60px}.image-note{font-size:18px;padding:18px 16px}}
+    @media(max-width:760px){.masthead{height:84px;gap:18px}.brand{font-size:20px}.nav-link{font-size:13px;max-width:8em;text-align:right}.hero{display:flex;flex-direction:column;gap:36px;padding-top:33px;padding-bottom:42px;align-items:stretch}.hero-copy{padding:0}h1{font-size:35px;line-height:1.62;letter-spacing:-.06em;max-width:11.5em}.hero-copy>p{margin-top:24px;font-size:16px;max-width:none}.cta{margin-top:27px;min-height:54px}.hero-photo{height:490px}.hero-photo:after{inset:12px}.image-note{bottom:12px;left:12px;right:12px;font-size:21px;padding:18px}.services{padding:55px 0 62px}.service-layout{display:block}.section-intro{position:static;margin-bottom:38px}h2{font-size:29px;max-width:none}.section-intro p{margin-top:17px;max-width:none}summary{font-size:25px;padding:25px 0}.service-text{padding:0 20px 27px 0}.finish{display:block;padding-block:36px 42px}.finish .brand{font-size:23px;margin-bottom:24px}.footer-note{font-size:13px}}
+    @media(max-width:360px){.brand{font-size:18px}.image-note{font-size:18px}h1{font-size:31px}.hero-photo{height:420px}}
+    </style></head>
+<body data-demo="true">
+    <a class="skip" href="#services">症状から選ぶ</a>
+    <header class="masthead wrap"><a class="brand" href="#top">継ぎ目 Cycle Works</a><nav><a class="nav-link" href="#services">症状から選ぶ</a></nav></header>
+    <main id="top"><section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy"><h1 id="hero-title">ブレーキの音も、変速の迷いも、症状から見ていく</h1><p>持ち込む前に、気になる症状を3つの入口から整理できます。写真を見ながら、自転車の状態を確かめてください。</p><a class="cta" href="#services">症状から選ぶ</a></div>
+      <figure class="hero-photo"><img src="workshop.jpg" alt="自転車の後輪と変速機を工房で点検している手元" width="764" height="508" fetchpriority="high"><figcaption class="image-note"><span>継ぎ目 Cycle Works</span><span aria-hidden="true"></span></figcaption></figure>
+    </section>
+    <section class="services" id="services" aria-labelledby="service-title"><div class="wrap service-layout"><div class="section-intro"><h2 id="service-title">持ち込み前の3つの入口</h2><p>症状に近いものを選ぶと、持ち込む前に確かめておきたい点が見えてきます。</p></div><div><details class="service" open>
+      <summary><span>ブレーキ</span><span class="toggle" aria-hidden="true"></span></summary>
+      <div class="service-text"><p>効きが弱い、音が鳴る、レバーが深く入る。いつ、どちらのレバーで起きるかをメモしておきます。</p></div></details><details class="service" >
+      <summary><span>変速</span><span class="toggle" aria-hidden="true"></span></summary>
+      <div class="service-text"><p>ギアが飛ぶ、入りにくい。どの段で起きるか、走行中か止まっているときかを書き留めます。</p></div></details><details class="service" >
+      <summary><span>空気・パンク</span><span class="toggle" aria-hidden="true"></span></summary>
+      <div class="service-text"><p>すぐ抜けるのか、ゆっくり抜けるのか。前後どちらのタイヤかも確かめておきます。</p></div></details></div></div></section></main>
+    <footer class="finish wrap"><p class="brand">継ぎ目 Cycle Works</p><p class="footer-note">継ぎ目 Cycle Worksは架空の工房です。LIVVXによる自主制作サイトで、実在の店舗や整備の受付とは関係ありません。</p></footer></body></html>

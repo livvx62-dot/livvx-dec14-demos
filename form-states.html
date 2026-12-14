@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="フォームの入力と確認を試す表現実験">
+  <title>FORM STATES｜表現実験</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f5ed;
+      --surface: #fffdf6;
+      --ink: #15244d;
+      --muted: #536079;
+      --border: #c4c9ca;
+      --active: #2639a0;
+      --blue-wash: #e5e9ff;
+      --orange: #ffac82;
+      --orange-wash: #fff0e7;
+      --error: #8b2d1b;
+      --mono: "SFMono-Regular", Consolas, monospace;
+      font: 1rem/1.65 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:focus-visible, button:focus-visible, select:focus-visible {
+      outline: 3px solid var(--active);
+      outline-offset: 3px;
+    }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+
+    .shell { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+    .site-header, .site-footer { border-block-end: 1px solid var(--border); }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 1.5rem;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: .9rem;
+    }
+    .wordmark {
+      color: var(--ink);
+      font-weight: 800;
+      font-size: .92rem;
+      overflow-wrap: anywhere;
+      text-decoration: none;
+    }
+    .classification { margin: 0; color: var(--muted); font-size: .79rem; }
+
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.26fr);
+      gap: clamp(1.6rem, 4.4vw, 4.4rem);
+      align-items: start;
+      padding-block: clamp(2.2rem, 7vw, 6rem) clamp(3rem, 7vw, 6rem);
+    }
+    .intro { display: grid; gap: 1.25rem; align-content: start; }
+    .intro h1 {
+      max-width: 12em;
+      min-width: 0;
+      margin: 0;
+      font-size: clamp(2.5rem, 4.05vw, 4.4rem);
+      line-height: 1.04;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+      word-break: auto-phrase;
+      overflow-wrap: anywhere;
+    }
+    .intro > p { max-width: 31ch; color: var(--muted); margin: 0; }
+    .jump {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .9rem;
+      justify-self: start;
+      max-width: 100%;
+      padding: .56rem .2rem .56rem 0;
+      color: var(--active);
+      border-block-end: 2px solid currentColor;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+      text-decoration: none;
+    }
+    .jump:hover { color: var(--error); }
+    .jump::after { content: "↓"; }
+
+    .step-list {
+      display: grid;
+      gap: .35rem;
+      max-width: 30rem;
+      margin: clamp(.2rem, 2vw, .9rem) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 2.3rem minmax(0, 1fr) 1rem;
+      gap: .4rem .75rem;
+      align-items: center;
+      min-block-size: 3.4rem;
+      padding: .45rem .6rem;
+      border: 1px solid transparent;
+      border-block-end-color: var(--border);
+      font-size: .85rem;
+    }
+    .step[aria-current="step"] { background: var(--blue-wash); border-color: var(--active); }
+    .step[data-step="error"][aria-current="step"] { background: var(--orange-wash); border-color: var(--error); }
+    .step b { font-size: .91rem; }
+    .step small { display: block; color: var(--muted); line-height: 1.4; }
+    .step-number { font: 700 .9rem/1 var(--mono); color: var(--active); text-align: center; }
+    .step::after {
+      content: "";
+      width: .625rem;
+      height: .625rem;
+      margin-inline-start: .2rem;
+      border: 1px solid var(--muted);
+      border-radius: 50%;
+    }
+    .step[aria-current="step"]::after {
+      background: var(--active);
+      border-color: var(--active);
+      box-shadow: 0 0 0 3px var(--paper);
+    }
+    .step[data-step="error"][aria-current="step"]::after { background: var(--error); border-color: var(--error); }
+
+    .console {
+      min-width: 0;
+      scroll-margin-block-start: 1.25rem;
+      padding: .45rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      box-shadow: .55rem .55rem 0 #d9d6ca;
+    }
+    .console:target { outline: 3px solid var(--active); outline-offset: 4px; }
+    .console-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem 1.2rem;
+      justify-content: space-between;
+      align-items: center;
+      padding: .3rem .6rem .7rem;
+      color: #fffdf6;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .console-label { display: inline-flex; align-items: center; gap: .6rem; }
+    .signal {
+      display: inline-block;
+      width: .65rem;
+      height: .65rem;
+      background: var(--orange);
+      border-radius: 50%;
+    }
+    .panels {
+      padding: clamp(1rem, 3.5vw, 2.25rem);
+      border-block-start: 5px solid #9cabf0;
+      background-color: var(--surface);
+      background-image: linear-gradient(90deg, #eaebed 1px, transparent 1px), linear-gradient(#eaebed 1px, transparent 1px);
+      background-position: right top;
+      background-size: 1.25rem 1.25rem;
+    }
+    .console[data-stage="error"] .panels { border-block-start-color: var(--orange); }
+    .panel {
+      min-width: 0;
+      background: var(--surface);
+      padding: 1.15rem clamp(.85rem, 2.4vw, 1.6rem) 1.5rem;
+      border: 1px solid var(--border);
+    }
+    @keyframes arrive {
+      from { opacity: .65; transform: translateY(.4rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel.enter { animation: arrive .24s ease-out both; }
+    .panel h2 { margin: 0 0 .25rem; font-size: clamp(1.29rem, 2.3vw, 1.75rem); letter-spacing: -.02em; }
+    .panel h2:focus { outline: 3px solid var(--active); outline-offset: 3px; }
+    .panel-tip { margin: 0 0 1.1rem; color: var(--muted); font-size: .83rem; }
+    .field { margin: 0 0 1.05rem; }
+    .field label { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin: 0 0 .35rem; font-weight: 750; }
+    .required {
+      display: inline-block;
+      padding: .03rem .29rem;
+      border: 1px solid #9a9eae;
+      color: var(--ink);
+      font-size: .69rem;
+      font-weight: 700;
+    }
+    .field select {
+      width: 100%;
+      min-width: 0;
+      min-height: 2.9rem;
+      padding: .47rem .45rem;
+      color: var(--ink);
+      background-color: #fff;
+      border: 1px solid #777f94;
+      border-radius: .15rem;
+    }
+    .field select[aria-invalid="true"] { border: 2px solid var(--error); background: var(--orange-wash); }
+    .field-error { color: var(--error); font-size: .84rem; font-weight: 700; margin: .3rem 0 0; }
+    .callout {
+      margin: 0 0 .9rem;
+      padding: .58rem .7rem;
+      border-inline-start: 4px solid var(--error);
+      background: var(--orange-wash);
+      color: var(--error);
+      font-size: .85rem;
+      font-weight: 700;
+    }
+    .callout.edit { border-color: var(--active); background: var(--blue-wash); color: var(--ink); }
+    .actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-block-start: 1.3rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: .8rem;
+      justify-content: center;
+      min-height: 2.85rem;
+      max-width: 100%;
+      padding: .48rem .85rem;
+      border: 1px solid var(--active);
+      color: #fff;
+      background: var(--active);
+      font-size: .88rem;
+      font-weight: 750;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+    .button.primary::after { content: "→"; }
+    .button:hover { background: #151f72; }
+    .button.secondary { color: var(--active); background: transparent; }
+    .button.secondary:hover { background: var(--blue-wash); }
+    .review-values { margin: 1.1rem 0 0; border-block-start: 1px solid var(--border); }
+    .review-row {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: .3rem .7rem;
+      padding-block: .73rem;
+      border-block-end: 1px solid var(--border);
+      font-size: .88rem;
+    }
+    .review-row dt { font-weight: 750; }
+    .review-row dd { margin: 0; color: var(--active); font-weight: 700; overflow-wrap: anywhere; }
+
+    .notes { padding-block: 2.2rem 3rem; border-block-start: 1px solid var(--border); }
+    .notes h2 { margin: 0; font-size: clamp(1.45rem, 3.3vw, 2.55rem); letter-spacing: -.037em; }
+    .notes > p { color: var(--muted); margin: .35rem 0 1.35rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); gap: 1px; }
+    .cards:has(article) { border: 1px solid var(--border); background: var(--border); }
+    .cards article { min-width: 0; background: var(--surface); padding: 1.2rem; overflow-wrap: anywhere; }
+    .cards h3 { margin: 0 0 .25rem; font-size: 1rem; }
+    .cards p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .site-footer { border-block: 1px solid var(--border) 0; }
+    .site-footer p { max-width: 57ch; margin: 0; color: var(--muted); font-size: .78rem; }
+    .site-footer strong { overflow-wrap: anywhere; }
+
+    @media (max-width: 49rem) {
+      .stage { grid-template-columns: minmax(0, 1fr); }
+      .intro h1 { max-width: 18em; font-size: clamp(2.35rem, 8.75vw, 4.4rem); }
+      .intro > p { max-width: 45ch; }
+      .step-list { max-width: none; gap: 0; }
+      .step { min-block-size: auto; }
+    }
+    @media (max-width: 26rem) {
+      .shell { width: calc(100% - 1.8rem); }
+      .console { padding: .29rem; box-shadow: .32rem .32rem 0 #d9d6ca; }
+      .panels { padding: .65rem; }
+      .review-row { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root { scroll-behavior: auto; }
+      .panel.enter { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell bar">
+      <a class="wordmark" href="#top" data-copy="brand">FORM STATES</a>
+      <p class="classification">表現実験</p>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <div class="stage">
+      <div class="intro">
+        <h1 data-copy="headline">フォームの状態を試す</h1>
+        <p data-copy="lead">入力・確認・編集</p>
+        <a href="#experiment" class="jump" data-copy="cta">操作する</a>
+        <ol class="step-list" aria-label="体験の流れ">
+          <li class="step" data-step="input" aria-current="step">
+            <span class="step-number" aria-hidden="true">01</span>
+            <span><b>入力</b><small>最初の項目を選ぶ</small></span>
+          </li>
+          <li class="step" data-step="error">
+            <span class="step-number" aria-hidden="true">02</span>
+            <span><b>必須エラー</b><small>2つ目を空欄のまま確認へ</small></span>
+          </li>
+          <li class="step" data-step="review">
+            <span class="step-number" aria-hidden="true">03</span>
+            <span><b>確認・編集</b><small>入力をそろえ、確認から戻る</small></span>
+          </li>
+        </ol>
+      </div>
+
+      <section class="console" id="experiment" aria-label="フォーム デモ" data-stage="input" tabindex="-1">
+        <div class="console-header">
+          <span class="console-label"><span class="signal" aria-hidden="true"></span>操作デモ</span>
+          <span id="stage-label">01 / 入力</span>
+        </div>
+
+        <div class="panels">
+          <form class="panel" id="entry" novalidate hidden>
+            <h2 id="entry-title" tabindex="-1">内容を選ぶ</h2>
+            <p class="panel-tip">架空の入力です。データは送信されません。</p>
+            <p class="callout edit" id="edit-notice" hidden>選択した内容を保持しています。</p>
+            <p class="callout" id="form-alert" role="status" hidden></p>
+            <div class="field">
+              <label for="topic">確認したい箇所 <span class="required" aria-hidden="true">必須</span></label>
+              <select id="topic" required>
+                <option value="">選択してください</option>
+                <option value="menu">ナビゲーション</option>
+                <option value="heading">見出し</option>
+                <option value="button">ボタン</option>
+              </select>
+              <p id="topic-error" class="field-error" hidden>確認したい箇所を選択してください。</p>
+            </div>
+
+            <div class="field">
+              <label for="device">表示する端末 <span class="required" aria-hidden="true">必須</span></label>
+              <select id="device" required>
+                <option value="">選択してください</option>
+                <option value="phone">スマートフォン</option>
+                <option value="tablet">タブレット</option>
+                <option value="pc">パソコン</option>
+              </select>
+              <p id="device-error" class="field-error" hidden>表示する端末を選択してください。</p>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="button primary">確認へ進む</button>
+            </div>
+          </form>
+
+          <section class="panel" id="review" aria-labelledby="review-title" hidden>
+            <h2 id="review-title" tabindex="-1">選択した内容を確認</h2>
+            <p class="panel-tip">この画面でデモは完了です。</p>
+            <dl class="review-values">
+              <div class="review-row"><dt>確認したい箇所</dt><dd id="review-topic"></dd></div>
+              <div class="review-row"><dt>表示する端末</dt><dd id="review-device"></dd></div>
+            </dl>
+
+            <div class="actions">
+              <button type="button" class="button" id="edit">入力を編集</button>
+              <button type="button" class="button secondary" id="reset">最初から試す</button>
+            </div>
+          </section>
+          <noscript><p class="panel">操作デモを試すにはJavaScriptを有効にしてください。</p></noscript>
+        </div>
+      </section>
+    </div>
+
+    <section class="notes" id="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title" data-copy="section">確認するポイント</h2>
+      <p data-copy="sectionLead" hidden></p>
+      <div class="cards" id="copy-items"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell bar">
+      <strong data-copy="brand">FORM STATES</strong>
+      <p data-copy="footer">表現実験・データ送信なし</p>
+    </div>
+  </footer>
+
+  <script type="application/json" id="page-copy">
+{
+  "form": {
+    "brand": "FORM STATES",
+    "headline": "入力から確認まで、フォームの状態を順に見る",
+    "lead": "未入力のエラー、確認画面、編集への戻り。それぞれの状態でフォームがどう見えるかを確かめる実験です。",
+    "cta": "状態を試す",
+    "section": "3つの状態",
+    "sectionLead": "入力した値は、確認画面から編集に戻っても消えずに残ります。",
+    "items": [
+      {
+        "title": "未入力のエラー",
+        "text": "必須欄が空のまま進もうとすると、どの欄が足りないかをその場で示します。"
+      },
+      {
+        "title": "確認画面",
+        "text": "入力した内容を一覧で見直し、次へ進む前に確かめられます。"
+      },
+      {
+        "title": "編集に戻る",
+        "text": "確認画面から戻っても、入力した値はそのまま残ります。最初から入れ直す必要はありません。"
+      }
+    ],
+    "footer": "FORM STATESはLIVVXの自主制作による表現実験です。入力内容は送信も保存もされず、メールも届きません。"
+  }
+}
+  </script>
+  <script>
+    const copy = JSON.parse(document.querySelector('#page-copy').textContent).form;
+
+    if (copy) {
+      for (const element of document.querySelectorAll('[data-copy]')) {
+        const value = copy[element.dataset.copy];
+        if (typeof value === 'string' && value.trim()) {
+          element.textContent = value;
+          element.hidden = false;
+        }
+      }
+      if (copy.brand) document.title = `${copy.brand}｜表現実験`;
+      if (copy.lead) document.querySelector('meta[name="description"]').content = copy.lead;
+
+      for (const {title, text} of copy.items ?? []) {
+        const card = document.createElement('article');
+        const heading = document.createElement('h3');
+        const paragraph = document.createElement('p');
+        heading.textContent = title;
+        paragraph.textContent = text;
+        card.append(heading, paragraph);
+        document.querySelector('#copy-items').append(card);
+      }
+    }
+    document.querySelector('#notes').hidden = !copy?.items?.length;
+
+    const consolePanel = document.querySelector('#experiment');
+    const entry = document.querySelector('#entry');
+    const review = document.querySelector('#review');
+    const topic = document.querySelector('#topic');
+    const device = document.querySelector('#device');
+    const alert = document.querySelector('#form-alert');
+    const editNotice = document.querySelector('#edit-notice');
+    const steps = document.querySelectorAll('[data-step]');
+    const stageLabel = document.querySelector('#stage-label');
+    const stageNames = {input: '01 / 入力', error: '02 / 必須エラー', review: '03 / 確認'};
+
+    function setStage(stage) {
+      consolePanel.dataset.stage = stage;
+      stageLabel.textContent = stageNames[stage];
+      for (const step of steps) {
+        if (step.dataset.step === stage) {
+          step.setAttribute('aria-current', 'step');
+        } else {
+          step.removeAttribute('aria-current');
+        }
+      }
+    }
+
+    function showFieldError(field, invalid) {
+      const message = document.getElementById(`${field.id}-error`);
+      message.hidden = !invalid;
+      if (invalid) {
+        field.setAttribute('aria-invalid', 'true');
+        field.setAttribute('aria-describedby', message.id);
+      } else {
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+      }
+    }
+
+    function updateErrorSummary() {
+      const count = entry.querySelectorAll('[aria-invalid="true"]').length;
+      alert.hidden = count === 0;
+      if (count) alert.textContent = `未入力の必須項目が${count}件あります。`;
+      setStage(count ? 'error' : 'input');
+    }
+
+    for (const field of [topic, device]) {
+      field.addEventListener('change', () => {
+        if (field.value) showFieldError(field, false);
+        updateErrorSummary();
+      });
+    }
+
+    entry.addEventListener('submit', event => {
+      event.preventDefault();
+      const invalidFields = [topic, device].filter(field => !field.value);
+      for (const field of [topic, device]) showFieldError(field, invalidFields.includes(field));
+      editNotice.hidden = true;
+      updateErrorSummary();
+
+      if (invalidFields.length) {
+        invalidFields[0].focus();
+        return;
+      }
+
+      document.querySelector('#review-topic').textContent = topic.selectedOptions[0].textContent;
+      document.querySelector('#review-device').textContent = device.selectedOptions[0].textContent;
+      setStage('review');
+      entry.hidden = true;
+      review.hidden = false;
+      review.classList.add('enter');
+      document.querySelector('#review-title').focus();
+    });
+
+    function returnToEntry(reset) {
+      if (reset) entry.reset();
+      alert.hidden = true;
+      editNotice.hidden = reset;
+      setStage('input');
+      review.classList.remove('enter');
+      review.hidden = true;
+      entry.hidden = false;
+      entry.classList.add('enter');
+      if (reset) {
+        topic.focus();
+      } else {
+        document.querySelector('#entry-title').focus();
+      }
+    }
+
+    document.querySelector('#edit').addEventListener('click', () => returnToEntry(false));
+    document.querySelector('#reset').addEventListener('click', () => returnToEntry(true));
+    entry.hidden = false;
+  </script>
+</body>
+</html>
