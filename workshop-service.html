@@ -1,68 +1,408 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="持ち込む前に、気になる症状を3つの入口から整理できます。写真を見ながら、自転車の状態を確かめてください。"><meta name="color-scheme" content="light">
-<title>継ぎ目 Cycle Works</title><style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{margin:0;font-family:Arial,'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;-webkit-font-smoothing:antialiased}
-button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}
-button{font:inherit}button,a,summary{touch-action:manipulation}
-img{display:block;width:100%;height:100%;object-fit:cover}svg{display:block;max-width:100%}
-p,h1,h2,h3,figure{margin:0}p{line-height:1.95}h1,h2,h3{text-wrap:balance;word-break:auto-phrase;font-weight:500}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:6px}
-.wrap{width:min(1280px,calc(100% - 112px));margin-inline:auto}
-.skip{position:fixed;z-index:20;top:12px;left:12px;transform:translateY(-160%);padding:14px 24px;background:#fff;color:#121919}
-.skip:focus{transform:none}.brand{font-weight:600;letter-spacing:-.045em}.footer-note{font-size:14px;line-height:1.85;max-width:620px}
-@media(max-width:760px){.wrap{width:calc(100% - 40px)}html{scroll-padding-top:76px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe8">
+  <meta name="description" content="ブレーキ、変速、タイヤ。気になる症状を、持ち込む前に言葉と写真で整理するためのページです。">
+  <title>継ぎ目 Cycle Works ｜ 自転車整備工房の制作サンプル</title>
+  <style>
+    :root {
+      color: #171713;
+      background: #f2efe8;
+      font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      --paper: #f2efe8;
+      --ink: #171713;
+      --muted: #56534b;
+      --line: #b9b5aa;
+      --signal: #e8573a;
+      --edge: clamp(22px, 5.2vw, 88px);
+    }
 
-    :root{--ink:#202b26;--paper:#f1f1e9;--accent:#d6eb70;--line:#b9bfb4}
-    body{background:var(--paper);color:var(--ink)}
-    .masthead{height:108px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line)}
-    .brand{font-family:Georgia,'Yu Mincho',serif;font-size:27px;white-space:nowrap}
-    .nav-link{font-size:15px;border-bottom:1px solid currentColor;padding:12px 0;line-height:1.5}
-    .hero{padding-top:62px;display:grid;grid-template-columns:1fr 1.03fr;gap:48px;align-items:center;padding-bottom:74px}
-    .hero-copy{padding:22px 0 28px;position:relative;z-index:1}
-    h1{font-family:'Hiragino Mincho ProN','Yu Mincho',serif;font-size:clamp(36px,3.65vw,58px);line-height:1.55;letter-spacing:-.065em;max-width:11.5em}
-    .hero-copy>p{font-size:16px;max-width:29em;margin-top:32px}
-    .cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:16px 31px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:15px;margin-top:34px;transition:background .2s,color .2s}
-    .cta:hover{background:var(--accent);color:var(--ink)}
-    .hero-photo{position:relative;min-width:0;height:650px;overflow:hidden;background:#7d8578}
-    .hero-photo img{object-position:56% 50%}
-    .hero-photo:after{content:'';position:absolute;inset:18px;border:1px solid #ffffff55;pointer-events:none}
-    .image-note{display:flex;justify-content:space-between;align-items:center;gap:16px;position:absolute;bottom:18px;left:18px;right:18px;background:var(--accent);padding:20px 24px;font-family:Georgia,'Yu Mincho',serif;font-size:24px;letter-spacing:-.04em}
-    .image-note span:last-child{width:32px;height:32px;border:1px solid var(--ink);border-radius:50%;position:relative;flex-shrink:0}
-    .image-note span:last-child:after{content:'';width:8px;height:8px;border:1px solid var(--ink);border-radius:50%;position:absolute;left:10px;top:10px}
-    .services{background:var(--ink);color:var(--paper);padding:100px 0 104px}
-    .service-layout{display:grid;grid-template-columns:.83fr 1.17fr;gap:100px;align-items:start}
-    .section-intro{position:sticky;top:40px}
-    .section-intro:before{content:'';display:block;width:46px;height:4px;background:var(--accent);margin-bottom:29px}
-    h2{font-size:35px;line-height:1.65;letter-spacing:-.04em;max-width:10em}
-    .section-intro p{font-size:16px;margin-top:24px;color:#d4d9d1;max-width:24em}
-    .service{border-top:1px solid #718075}.service:last-child{border-bottom:1px solid #718075}
-    summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:30px;padding:30px 0;line-height:1.6;letter-spacing:-.035em}
-    summary::-webkit-details-marker{display:none}.toggle{width:34px;height:34px;border:1px solid #9da89c;border-radius:50%;position:relative;flex-shrink:0}
-    .toggle:before,.toggle:after{content:'';background:var(--accent);position:absolute;width:12px;height:1px;left:10px;top:15px}.toggle:after{transform:rotate(90deg)}
-    details[open] .toggle{background:var(--accent);border-color:var(--accent)}details[open] .toggle:before{background:var(--ink)}details[open] .toggle:after{display:none}
-    .service-text{padding:0 62px 32px 0;color:#d4d9d1;font-size:16px;max-width:34em}
-    .finish{display:flex;align-items:flex-start;justify-content:space-between;gap:70px;padding-block:60px 72px}
-    .finish .brand{font-size:28px}.footer-note{max-width:510px}
-    @media(min-width:1500px){.hero-photo{height:720px}}
-    @media(max-width:1050px){.hero{gap:28px;grid-template-columns:1fr 1fr}.hero-photo{height:580px}.service-layout{gap:60px}.image-note{font-size:18px;padding:18px 16px}}
-    @media(max-width:760px){.masthead{height:84px;gap:18px}.brand{font-size:20px}.nav-link{font-size:13px;max-width:8em;text-align:right}.hero{display:flex;flex-direction:column;gap:36px;padding-top:33px;padding-bottom:42px;align-items:stretch}.hero-copy{padding:0}h1{font-size:35px;line-height:1.62;letter-spacing:-.06em;max-width:11.5em}.hero-copy>p{margin-top:24px;font-size:16px;max-width:none}.cta{margin-top:27px;min-height:54px}.hero-photo{height:490px}.hero-photo:after{inset:12px}.image-note{bottom:12px;left:12px;right:12px;font-size:21px;padding:18px}.services{padding:55px 0 62px}.service-layout{display:block}.section-intro{position:static;margin-bottom:38px}h2{font-size:29px;max-width:none}.section-intro p{margin-top:17px;max-width:none}summary{font-size:25px;padding:25px 0}.service-text{padding:0 20px 27px 0}.finish{display:block;padding-block:36px 42px}.finish .brand{font-size:23px;margin-bottom:24px}.footer-note{font-size:13px}}
-    @media(max-width:360px){.brand{font-size:18px}.image-note{font-size:18px}h1{font-size:31px}.hero-photo{height:420px}}
-    </style></head>
-<body data-demo="true">
-    <a class="skip" href="#services">症状から選ぶ</a>
-    <header class="masthead wrap"><a class="brand" href="#top">継ぎ目 Cycle Works</a><nav><a class="nav-link" href="#services">症状から選ぶ</a></nav></header>
-    <main id="top"><section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy"><h1 id="hero-title">ブレーキの音も、変速の迷いも、症状から見ていく</h1><p>持ち込む前に、気になる症状を3つの入口から整理できます。写真を見ながら、自転車の状態を確かめてください。</p><a class="cta" href="#services">症状から選ぶ</a></div>
-      <figure class="hero-photo"><img src="workshop.jpg" alt="自転車の後輪と変速機を工房で点検している手元" width="764" height="508" fetchpriority="high"><figcaption class="image-note"><span>継ぎ目 Cycle Works</span><span aria-hidden="true"></span></figcaption></figure>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body, h1, h2, h3, p, figure, ol { margin: 0; }
+    body { min-width: 0; }
+    a { color: inherit; }
+    img { display: block; width: 100%; height: auto; }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    :is(a, summary, button, textarea):focus-visible {
+      outline: 3px solid #a12c16;
+      outline-offset: 4px;
+    }
+
+    [id] { scroll-margin-top: 20px; }
+    .wrap { width: min(100%, 1600px); margin-inline: auto; padding-inline: var(--edge); }
+    .skip {
+      position: absolute;
+      z-index: 3;
+      top: 8px;
+      left: 10px;
+      padding: 10px 16px;
+      background: var(--paper);
+      transform: translateY(-160%);
+    }
+    .skip:focus { transform: none; }
+
+    .header { border-bottom: 1px solid var(--ink); }
+    .header > .wrap {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand__mark {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      position: relative;
+      background: var(--signal);
+      overflow: hidden;
+    }
+    .brand__mark::before, .brand__mark::after {
+      content: "";
+      position: absolute;
+      height: 4px;
+      width: 24px;
+      background: var(--ink);
+      transform: rotate(-48deg);
+    }
+    .brand__mark::before { top: 12px; left: 4px; }
+    .brand__mark::after { top: 20px; left: 9px; }
+    .brand__name { font-size: 1.3rem; font-weight: 800; line-height: 1.05; letter-spacing: -.06em; }
+    .brand__latin { display: block; font: 700 .72rem / 1.3 Arial, sans-serif; letter-spacing: .02em; }
+    .nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 42px); }
+    .nav a { padding-block: 10px; font-weight: 700; font-size: .86rem; text-decoration: none; }
+    .nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      align-items: end;
+      min-height: clamp(525px, calc(100svh - 184px), 770px);
+      overflow: hidden;
+      color: var(--paper);
+      background: #1b272c;
+    }
+    .hero picture, .hero picture img, .hero::after {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero picture img { object-fit: cover; object-position: 63% 48%; }
+    .hero::after {
+      content: "";
+      z-index: -1;
+      background: linear-gradient(90deg, #0c1010e8 0%, #0c1010ab 32%, #0c101030 60%, transparent 78%),
+                  linear-gradient(0deg, #0c101055, transparent 35%);
+    }
+    .hero__body { padding-block: clamp(54px, 7vw, 100px); }
+    .hero__label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 21px;
+      color: #f8e5df;
+      font-size: .88rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+    .hero__label::before { content: ""; width: 26px; height: 3px; background: var(--signal); }
+    .hero h1 {
+      display: grid;
+      gap: .08em;
+      width: fit-content;
+      font-size: clamp(3.35rem, 7.4vw, 7.8rem);
+      font-weight: 800;
+      line-height: .99;
+      letter-spacing: -.105em;
+      font-feature-settings: "palt";
+    }
+    .hero h1 span { display: block; }
+    .hero p {
+      max-width: 28em;
+      margin-top: 31px;
+      font-size: clamp(1rem, 1.23vw, 1.15rem);
+      line-height: 1.95;
+      color: #f0ebe2;
+      word-break: auto-phrase;
+    }
+    .hero__caption {
+      position: absolute;
+      right: var(--edge);
+      bottom: 18px;
+      color: #f0ebe2;
+      font-size: .8rem;
+      text-align: right;
+      text-shadow: 0 1px 6px #000, 0 1px 2px #000;
+    }
+
+    .symptoms { border-block: 1px solid var(--ink); }
+    .symptoms > .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .symptoms a {
+      min-height: 108px;
+      padding: 17px clamp(14px, 3vw, 42px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-left: 1px solid var(--line);
+      text-decoration: none;
+    }
+    .symptoms a:last-child { border-right: 1px solid var(--line); }
+    .symptoms strong { display: block; font-size: clamp(1.13rem, 2.15vw, 1.9rem); letter-spacing: -.065em; }
+    .symptoms small { display: block; color: var(--muted); font-size: .86rem; margin-top: 4px; word-break: auto-phrase; text-wrap: balance; }
+    .symptoms a:hover { background: #e4ded3; }
+    .symptoms a::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      flex: 0 0 6px;
+      border-right: 2px solid #a2311c;
+      border-bottom: 2px solid #a2311c;
+      transform: rotate(45deg);
+    }
+
+    .diagnosis {
+      display: grid;
+      grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(30px, 7vw, 112px);
+      padding-block: clamp(64px, 10vw, 154px);
+    }
+    .diagnosis__photo { position: relative; isolation: isolate; }
+    .diagnosis__photo img { aspect-ratio: 6 / 7; object-fit: cover; }
+    .diagnosis__photo::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 39%;
+      height: 31%;
+      left: -11px;
+      bottom: -11px;
+      background: var(--signal);
+    }
+    h2 {
+      font-size: clamp(1.9rem, 3.8vw, 3.7rem);
+      font-weight: 800;
+      letter-spacing: -.09em;
+      line-height: 1.2;
+      word-break: auto-phrase;
+    }
+    .lead, .case p, .steps p { line-height: 1.85; word-break: auto-phrase; }
+    .lead { color: var(--muted); margin-top: 20px; font-size: 1rem; }
+    .cases { margin-top: 32px; border-top: 1px solid var(--line); }
+    .case { border-bottom: 1px solid var(--line); }
+    .case summary {
+      position: relative;
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 8px 12px 0;
+      list-style: none;
+      cursor: pointer;
+      font-size: 1.13rem;
+      font-weight: 800;
+    }
+    .case summary::-webkit-details-marker { display: none; }
+    .case summary::after { content: "+"; font: 400 1.3rem/1 Arial, sans-serif; color: #842415; }
+    .case[open] summary::after { content: "−"; }
+    .case summary:hover { color: #862716; }
+    .case p { color: var(--muted); font-size: .94rem; padding: 0 35px 19px 0; }
+
+    .visit { position: relative; background: #202623; color: var(--paper); }
+    .visit :is(a, summary, button, textarea):focus-visible { outline-color: #ffab99; }
+    .visit > .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.13fr) minmax(0, .8fr);
+      gap: clamp(26px, 6vw, 95px);
+      align-items: center;
+      padding-block: clamp(60px, 8vw, 116px);
+    }
+    .visit__body .lead { color: #e0d9cb; }
+    .visit__photo img { aspect-ratio: 6 / 7; object-fit: cover; }
+    .steps { display: grid; padding: 0; list-style: none; margin-block-start: 29px; border-top: 1px solid #fcf6e945; }
+    .steps li { padding: 17px 4px 17px 0; border-bottom: 1px solid #fcf6e945; }
+    .steps h3 { font-size: 1.09rem; }
+    .steps p { color: #dfd7ce; font-size: .94rem; margin-top: 4px; }
+    .memo { margin-top: 27px; }
+    .memo[hidden], [hidden] { display: none; }
+    .memo button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      padding: 10px 19px;
+      margin-bottom: 5px;
+      background: #fc9e80;
+      color: #241610;
+      border: 1px solid #fc9e80;
+      font-weight: 800;
+    }
+    .memo button:hover { background: #ffc4ad; }
+    .memo textarea { width: 100%; padding: 11px 12px; margin-top: 9px; display: block; border: 0; color: var(--ink); background: var(--paper); resize: vertical; border-radius: 0; }
+    .memo textarea[hidden] { display: none; }
+    .memo output { display: block; color: #f1dfd8; font-size: .88rem; min-height: 1.4em; line-height: 1.6; }
+
+    .footer .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px 45px;
+      padding-block: 28px;
+    }
+    .footer p { max-width: 40em; color: var(--muted); font-size: .87rem; line-height: 1.7; }
+    .footer a { font-size: .88rem; text-underline-offset: 3px; }
+
+    @media (max-width: 810px) {
+      .header > .wrap { min-height: 63px; }
+      .hero { min-height: 630px; align-items: end; }
+      .hero picture img { object-position: 60% 37%; }
+      .hero::after { background: linear-gradient(0deg, #101517fa 0%, #101517b7 27%, #10151730 59%, transparent 78%); }
+      .hero__body { padding-block: 33px 64px; }
+      .hero h1 { font-size: clamp(2.72rem, 9.5vw, 5.8rem); line-height: 1.04; letter-spacing: -.093em; }
+      .hero p { margin-top: 15px; }
+      .hero__caption { bottom: 12px; }
+      .diagnosis { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: 36px; }
+      .visit > .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, .75fr); gap: 35px; }
+    }
+    @media (max-width: 600px) {
+      .header > .wrap { gap: 11px; min-height: 58px; }
+      .brand { gap: 7px; }
+      .brand__mark { width: 32px; height: 32px; flex-basis: 32px; }
+      .brand__mark::before { top: 10px; left: 2px; }
+      .brand__mark::after { top: 17px; left: 6px; }
+      .brand__name { font-size: 1.13rem; }
+      .brand__latin { font-size: .66rem; }
+      .nav { gap: 13px; }
+      .nav a { font-size: .79rem; }
+      .hero { min-height: clamp(545px, 148vw, 675px); }
+      .hero__label { margin-bottom: 13px; font-size: .78rem; }
+      .hero__caption { left: var(--edge); max-width: 100%; font-size: .73rem; }
+      .symptoms > .wrap { padding-inline: 0; }
+      .symptoms a { min-height: 78px; padding: 11px 8px 10px; justify-content: center; text-align: center; }
+      .symptoms small { font-size: .75rem; }
+      .symptoms a::after { display: none; }
+      .diagnosis { grid-template-columns: 1fr; gap: 33px; padding-block: 57px 66px; }
+      .diagnosis__photo { order: 2; }
+      .diagnosis__photo img { aspect-ratio: 4 / 3; object-position: 50% 44%; }
+      .diagnosis__photo::before { left: -7px; bottom: -7px; }
+      .visit > .wrap { gap: 30px; grid-template-columns: 1fr; padding-block: 51px; }
+      .visit__photo img { aspect-ratio: 5 / 4; object-position: 50% 58%; }
+      .footer .wrap { display: grid; gap: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ</a>
+  <header class="header" id="top">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="継ぎ目 Cycle Works トップ"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">継ぎ目<span class="brand__latin">Cycle Works</span></span></a>
+      <nav class="nav" aria-label="メイン">
+        <a href="#diagnosis">症状を選ぶ</a>
+        <a href="#visit">持ち込み前に</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <figure class="hero" aria-labelledby="hero-title">
+      <picture>
+        <source media="(max-width: 600px)" srcset="workshop-v2-mobile.webp">
+        <img src="workshop-v2-hero.webp" alt="工房で自転車の後輪を点検する整備士の手元" width="1536" height="1024" fetchpriority="high">
+      </picture>
+      <div class="wrap hero__body">
+        <span class="hero__label">自転車整備工房</span>
+        <h1 id="hero-title"><span>違和感は、</span><span>継ぎ目に出る。</span></h1>
+        <p>ブレーキ、変速、タイヤ。気になる症状を、持ち込む前に言葉と写真で整理するためのページです。</p>
+      </div>
+      <figcaption class="hero__caption">整備台の上の車輪と、部品を確かめる手元</figcaption>
+    </figure>
+    <nav class="symptoms" aria-label="気になる症状">
+      <div class="wrap"><a href="#brake"><span><strong>ブレーキ</strong><small>効きが弱い・音が鳴る</small></span></a>
+<a href="#gears"><span><strong>変速</strong><small>ギアが飛ぶ・入りにくい</small></span></a>
+<a href="#tire"><span><strong>タイヤ</strong><small>空気が抜ける・ふらつく</small></span></a></div>
+    </nav>
+    <section class="wrap diagnosis" id="diagnosis" aria-labelledby="diagnosis-title">
+      <figure class="diagnosis__photo"><img src="workshop-v2-chain.webp" width="760" height="1020" loading="lazy" alt="自転車のチェーンとギアを近くから撮った写真"></figure>
+      <div>
+        <h2 id="diagnosis-title">症状から見る3つの継ぎ目</h2>
+        <p class="lead">当てはまるものを選び、乗らずに見える範囲だけ確かめてください。</p>
+        <div class="cases"><details class="case" id="brake" name="bike-symptom" open><summary>ブレーキ</summary><p>止まった状態でレバーを握り、深く入りすぎないか、左右で手応えが違わないかを見ます。違和感があれば、そのまま乗らずに相談してください。</p></details>
+<details class="case" id="gears" name="bike-symptom"><summary>変速</summary><p>変速機やチェーンに、曲がりや汚れ、絡まった物がないかを目で確かめます。調整ねじは回さず、今の状態のまま残してください。</p></details>
+<details class="case" id="tire" name="bike-symptom"><summary>タイヤ</summary><p>車輪をゆっくり回しながら、表面に刺さった物や裂け目がないかを見ます。刺さった物は抜かず、空気が抜ける速さを覚えておきます。</p></details></div>
+      </div>
     </section>
-    <section class="services" id="services" aria-labelledby="service-title"><div class="wrap service-layout"><div class="section-intro"><h2 id="service-title">持ち込み前の3つの入口</h2><p>症状に近いものを選ぶと、持ち込む前に確かめておきたい点が見えてきます。</p></div><div><details class="service" open>
-      <summary><span>ブレーキ</span><span class="toggle" aria-hidden="true"></span></summary>
-      <div class="service-text"><p>効きが弱い、音が鳴る、レバーが深く入る。いつ、どちらのレバーで起きるかをメモしておきます。</p></div></details><details class="service" >
-      <summary><span>変速</span><span class="toggle" aria-hidden="true"></span></summary>
-      <div class="service-text"><p>ギアが飛ぶ、入りにくい。どの段で起きるか、走行中か止まっているときかを書き留めます。</p></div></details><details class="service" >
-      <summary><span>空気・パンク</span><span class="toggle" aria-hidden="true"></span></summary>
-      <div class="service-text"><p>すぐ抜けるのか、ゆっくり抜けるのか。前後どちらのタイヤかも確かめておきます。</p></div></details></div></div></section></main>
-    <footer class="finish wrap"><p class="brand">継ぎ目 Cycle Works</p><p class="footer-note">継ぎ目 Cycle Worksは架空の工房です。LIVVXによる自主制作サイトで、実在の店舗や整備の受付とは関係ありません。</p></footer></body></html>
+    <section class="visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap">
+        <div class="visit__body">
+          <h2 id="visit-title">持ち込む前の3つの手順</h2>
+          <p class="lead">起きたことをそのまま残しておくと、相談のときに伝えやすくなります。</p>
+          <ol class="steps"><li><h3>症状を思い出す</h3><p>最後に乗ったとき、どこで、どんなふうに違和感があったかを思い出します。</p></li><li><h3>わかる写真を記録する</h3><p>気になる箇所を、近くからと少し引いた位置から1枚ずつ撮っておきます。</p></li><li><h3>相談時に伝える</h3><p>メモと写真をそろえ、起きた順に伝えます。わからない点は「不明」のままで構いません。</p></li></ol>
+          <div class="memo" hidden>
+            <button type="button" id="copy-note">症状メモをコピー</button>
+            <output id="copy-status" aria-live="polite"></output>
+            <textarea id="draft-note" rows="3" aria-label="コピーする症状メモ" readonly hidden></textarea>
+          </div>
+        </div>
+        <figure class="visit__photo"><img src="workshop-v2-desk.webp" width="760" height="1020" alt="自転車工房の作業台で記録を取る様子"></figure>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap"><p>継ぎ目 Cycle Worksは架空の自転車整備工房です。このサイトはLIVVXによる自主制作で、実在の店舗や整備の受付とは関係ありません。</p><a href="#top">ページ上部へ</a></div></footer>
+  <script>
+    (() => {
+      const notes = {"brake": "ブレーキ｜いつ、どちらのレバーで、どんな音や手応えだったかを書きます。", "gears": "変速｜どの段で、走行中か止めているときか、どんな音がしたかを書きます。", "tire": "タイヤ｜いつから、前後どちらで、すぐ抜けるかゆっくりかを書きます。"};
+      const cases = [...document.querySelectorAll(".case")];
+      const memoPanel = document.querySelector(".memo");
+      const button = document.querySelector("#copy-note");
+      const output = document.querySelector("#copy-status");
+      const draft = document.querySelector("#draft-note");
+
+      function refreshMemo() {
+        const selected = cases.find(item => item.open) || cases[0];
+        draft.value = notes[selected.id];
+        draft.hidden = true;
+        output.textContent = "選択中の症状：" + selected.querySelector("summary").textContent.trim();
+      }
+
+      function openLinkedCase() {
+        const selected = cases.find(item => "#" + item.id === location.hash);
+        if (selected) selected.open = true;
+      }
+
+      for (const item of cases) item.addEventListener("toggle", refreshMemo);
+      window.addEventListener("hashchange", openLinkedCase);
+      openLinkedCase();
+      refreshMemo();
+      memoPanel.hidden = false;
+
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(draft.value);
+          output.textContent = "症状メモをコピーしました。";
+        } catch {
+          draft.hidden = false;
+          draft.focus();
+          draft.select();
+          output.textContent = "選択したメモをコピーできます。";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
